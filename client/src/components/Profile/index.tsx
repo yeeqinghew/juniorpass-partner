@@ -5,7 +5,6 @@ import {
   Form,
   Input,
   Button,
-  Upload,
   message,
   Select,
   Avatar,
@@ -21,7 +20,6 @@ import {
 import {
   InfoCircleOutlined,
   PlusOutlined,
-  UploadOutlined,
   UserOutlined,
   ShopOutlined,
   PhoneOutlined,
@@ -176,6 +174,10 @@ const Profile = () => {
       );
       if (!updateRes.ok) throw new Error("Failed to update profile picture");
 
+      setUserProfile((currentProfile) => ({
+        ...currentProfile,
+        picture: uploadData.secure_url,
+      }));
       toast.success("Profile picture updated!");
     } catch (error) {
       toast.error("Failed to upload image ", error.message);
@@ -213,43 +215,47 @@ const Profile = () => {
           className="profile-form-layout"
         >
           <Row gutter={[24, 24]}>
-            {/* LEFT */}
-            <Col xs={24} lg={8}>
+            <Col xs={24}>
               <Card className="profile-card profile-identity-card">
-                <div className="ac-avatar-wrap">
-                  <Avatar
-                    size={88}
-                    className="ac-avatar"
-                    src={userProfile?.picture}
-                    icon={<UserOutlined />}
-                  />
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="profile-file-input"
-                    onChange={handleFileChange}
-                  />
-                  <button
-                    type="button"
-                    className="ac-camera-btn"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={uploadLoading}
-                    title="Change photo"
-                  >
-                    <CameraOutlined />
-                  </button>
-                </div>
+                <div className="partner-photo-row">
+                  <div className="partner-avatar-wrap">
+                    <Avatar
+                      size={88}
+                      className="partner-avatar"
+                      src={userProfile?.picture}
+                      icon={<UserOutlined />}
+                    />
+                  </div>
 
-                <span className="profile-identity-label">Partner account</span>
-                <h3>{userProfile.partner_name}</h3>
-                <p>{userProfile.email}</p>
+                  <div className="partner-photo-copy">
+                    <span className="partner-photo-label">Partner account</span>
+                    <h3>{userProfile.partner_name}</h3>
+                    <p>{userProfile.email}</p>
+                  </div>
+
+                  <div className="partner-file-picker" aria-hidden="true">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      className="profile-file-input"
+                      onChange={handleFileChange}
+                    />
+                  </div>
+                  <Button
+                    icon={<CameraOutlined />}
+                    onClick={() => fileInputRef.current?.click()}
+                    loading={uploadLoading}
+                    className="partner-photo-action"
+                  >
+                    Change photo
+                  </Button>
+                </div>
               </Card>
             </Col>
 
-            {/* RIGHT */}
             <Col xs={24} lg={16}>
-              {/* BASIC */}
               <Card
                 className="profile-card"
                 title={
@@ -307,7 +313,9 @@ const Profile = () => {
                   </Col>
                 </Row>
               </Card>
+            </Col>
 
+            <Col xs={24} lg={8} className="profile-side-stack">
               <Card
                 className="profile-card"
                 title={
@@ -404,7 +412,9 @@ const Profile = () => {
                   </Col>
                 </Row>
               </Card>
+            </Col>
 
+            <Col xs={24}>
               <div className="profile-actions">
                 <Button
                   type="primary"
