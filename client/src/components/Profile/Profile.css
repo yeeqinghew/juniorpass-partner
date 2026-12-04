@@ -64,6 +64,38 @@
   padding: var(--spacing-lg);
 }
 
+.profile-file-input {
+  display: none;
+}
+
+.uen-help-text {
+  margin: 0 0 var(--spacing-md);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.uen-verify-button {
+  height: auto;
+  padding: 0 var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.uen-result {
+  margin-top: calc(var(--spacing-xs) * -1);
+  border-radius: var(--radius-md);
+}
+
+.uen-result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.uen-result-details span {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
 /* Avatar Section */
 .profile-avatar-section {
   display: flex;

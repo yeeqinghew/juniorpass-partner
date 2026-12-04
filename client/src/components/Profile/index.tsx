@@ -16,6 +16,7 @@ import {
   Divider,
   Space,
   Spin,
+  Alert,
 } from "antd";
 import {
   InfoCircleOutlined,
@@ -26,6 +27,7 @@ import {
   PhoneOutlined,
   SaveOutlined,
   CameraOutlined,
+  SafetyCertificateOutlined,
 } from "@ant-design/icons";
 import { fetchWithAuth, API_ENDPOINTS } from "../../utils/api";
 import UserContext from "../UserContext";
@@ -46,7 +48,9 @@ const Profile = () => {
   const [profileForm] = Form.useForm();
   const [userProfile, setUserProfile] = useState({});
   const [uploadLoading, setUploadLoading] = useState(false);
+  const [verifyingUen, setVerifyingUen] = useState(false);
   const fileInputRef = useRef(null);
+  const enteredUen = Form.useWatch("uen", profileForm);
 
   useEffect(() => {
     async function retrieveUser() {
@@ -93,6 +97,33 @@ const Profile = () => {
       toast.error(error.message || "Failed to save profile changes");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleVerifyUen = async () => {
+    try {
+      await profileForm.validateFields(["uen"]);
+      setVerifyingUen(true);
+      const response = await fetchWithAuth(API_ENDPOINTS.VERIFY_UEN, {
+        method: "POST",
+        body: JSON.stringify({ uen: enteredUen }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to verify UEN");
+
+      setUserProfile((previous) => ({ ...previous, ...result }));
+      profileForm.setFieldValue("uen", result.uen);
+      if (result.uen_verification_status === "MATCHED") {
+        toast.success("UEN matched with the ACRA registry");
+      } else if (result.uen_verification_status === "INACTIVE") {
+        toast.error("This UEN is not currently registered");
+      } else {
+        toast.error("No matching ACRA entity was found");
+      }
+    } catch (error) {
+      toast.error(error.message || "Unable to verify UEN");
+    } finally {
+      setVerifyingUen(false);
     }
   };
 
@@ -196,7 +227,7 @@ const Profile = () => {
                     ref={fileInputRef}
                     type="file"
                     accept="image/*"
-                    style={{ display: "none" }}
+                    className="profile-file-input"
                     onChange={handleFileChange}
                   />
                   <button
@@ -275,6 +306,84 @@ const Profile = () => {
                     </Form.Item>
                   </Col>
                 </Row>
+              </Card>
+
+              <Card
+                className="profile-card"
+                title={
+                  <>
+                    <SafetyCertificateOutlined className="form-section-icon" />
+                    Business verification
+                  </>
+                }
+              >
+                <p className="uen-help-text">
+                  UEN verification is optional. Enter your organisation&apos;s UEN to
+                  match it with the official ACRA registry.
+                </p>
+                <Form.Item
+                  name="uen"
+                  label="Unique Entity Number (UEN)"
+                  normalize={(value) => value?.toUpperCase().replace(/\s+/g, "")}
+                  rules={[
+                    {
+                      pattern: /^[A-Z0-9]{9,10}$/,
+                      message: "Enter a valid 9 or 10 character UEN",
+                    },
+                  ]}
+                >
+                  <Input
+                    className="input-with-icon"
+                    placeholder="e.g. 202412345A"
+                    maxLength={10}
+                    suffix={
+                      <Button
+                        type="link"
+                        className="uen-verify-button"
+                        loading={verifyingUen}
+                        disabled={!enteredUen}
+                        onClick={handleVerifyUen}
+                      >
+                        Verify
+                      </Button>
+                    }
+                  />
+                </Form.Item>
+
+                {userProfile.uen_verification_status === "MATCHED" &&
+                  userProfile.uen === enteredUen && (
+                    <Alert
+                      className="uen-result uen-result-success"
+                      type="success"
+                      showIcon
+                      message="UEN record matched"
+                      description={
+                        <div className="uen-result-details">
+                          <strong>{userProfile.uen_official_name}</strong>
+                          <span>{userProfile.uen_entity_type}</span>
+                          <span>{userProfile.uen_registry_status}</span>
+                        </div>
+                      }
+                    />
+                  )}
+                {userProfile.uen_verification_status === "INACTIVE" &&
+                  userProfile.uen === enteredUen && (
+                    <Alert
+                      className="uen-result"
+                      type="warning"
+                      showIcon
+                      message="UEN found, but the entity is not currently registered"
+                    />
+                  )}
+                {userProfile.uen_verification_status === "NOT_FOUND" &&
+                  userProfile.uen === enteredUen && (
+                    <Alert
+                      className="uen-result"
+                      type="error"
+                      showIcon
+                      message="No matching ACRA entity was found"
+                    />
+                  )}
               </Card>
 
               {/* CONTACT */}

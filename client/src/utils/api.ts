@@ -100,6 +100,7 @@ export const API_ENDPOINTS = {
   // Partner Profile
   GET_PARTNER: "/partners/",
   UPDATE_PARTNER: (partnerId: EndpointId) => `/partners/${partnerId}`,
+  VERIFY_UEN: "/partners/verify-uen",
 
   // Partner Dashboard
   DASHBOARD_OVERVIEW: "/partners/dashboard/overview",
