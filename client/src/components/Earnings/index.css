@@ -186,13 +186,13 @@
   border-color: var(--color-error);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1335.9px) {
   .earnings-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767.9px) {
   .earnings-header {
     align-items: flex-start;
     padding: var(--spacing-lg);

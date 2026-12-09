@@ -185,7 +185,7 @@
   font-weight: 650;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 767.9px) {
   .login-page {
     padding: 0;
     background: #ffffff;

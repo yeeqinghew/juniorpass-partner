@@ -111,7 +111,7 @@
 .makeup-modal-summary span { color: var(--text-muted); }
 .makeup-date-picker { width: 100%; }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .makeup-header { align-items: flex-start; padding: var(--spacing-lg); }
   .makeup-header h1.ant-typography { font-size: var(--font-size-2xl); }
   .makeup-header-icon { width: 46px; height: 46px; flex-basis: 46px; }

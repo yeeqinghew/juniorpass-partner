@@ -523,7 +523,7 @@
   gap: var(--spacing-sm);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023.9px) {
   .session-card {
     grid-template-columns: 60px minmax(0, 1fr);
   }
@@ -536,7 +536,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767.9px) {
   .session-page-header {
     align-items: flex-start;
     padding: var(--spacing-lg);

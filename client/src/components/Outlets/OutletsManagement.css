@@ -511,7 +511,7 @@
   overflow-y: auto;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1335.9px) {
   .outlets-grid {
     grid-template-columns: 1fr;
   }
@@ -526,7 +526,7 @@
   }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1023.9px) {
   .outlets-header-content,
   .outlets-directory-header {
     align-items: stretch;
@@ -546,7 +546,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767.9px) {
   .outlets-management-inner {
     gap: var(--spacing-md);
   }

@@ -82,7 +82,7 @@
   margin: 0 0 var(--spacing-lg);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .classes-page-header {
     min-height: auto;
   }
@@ -495,13 +495,13 @@
   }
 }
 
-@media screen and (min-width: 768px) and (max-width: 1199.9px) {
+@media screen and (min-width: 768px) and (max-width: 1335.9px) {
   .classes-container .classes-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1336px) {
   .classes-container .classes-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

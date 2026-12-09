@@ -292,7 +292,7 @@
   background: #FCFBF8 !important;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023.9px) {
   .partner-content {
     padding: 24px !important;
   }
@@ -302,7 +302,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .partner-header {
     height: 68px !important;
     padding: 0 16px !important;

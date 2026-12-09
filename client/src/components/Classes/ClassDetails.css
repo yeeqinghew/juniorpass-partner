@@ -160,7 +160,7 @@
   border-right: 0;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .summary-item:nth-child(2) {
     border-right: 0;
   }
@@ -602,7 +602,7 @@
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 767.9px) {
   .class-detail-header {
     align-items: stretch;
     flex-direction: column;

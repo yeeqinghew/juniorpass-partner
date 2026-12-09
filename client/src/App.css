@@ -84,7 +84,7 @@ select {
   background: linear-gradient(135deg, #8bb3ca, #5f9bbb) !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .partner-content .welcome-banner,
   .partner-content .profile-header,
   .partner-content .outlets-header {

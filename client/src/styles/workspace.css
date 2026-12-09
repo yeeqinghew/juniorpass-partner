@@ -190,7 +190,7 @@
 }
 
 /* Avoid oversized side gutters on wide desktop workspaces. */
-@media (min-width: 1600px) {
+@media (min-width: 1336px) {
   .partner-content {
     max-width: none !important;
     padding-inline: var(--spacing-lg) !important;
@@ -214,7 +214,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.9px) {
   .partner-content {
     padding: var(--spacing-md) !important;
   }
