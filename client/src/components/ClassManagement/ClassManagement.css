@@ -173,7 +173,7 @@
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 767.9px) {
   .welcome-banner {
     flex-direction: column;
     text-align: center;
