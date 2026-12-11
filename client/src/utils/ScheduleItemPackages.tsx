@@ -419,7 +419,7 @@ const ScheduleItemWithPackages = ({
               message={
                 comboValid
                   ? "Valid package combination ✓"
-                  : "Invalid combination. Choose Full-term, Full-term + Short-term, Pay-as-you-go, or Pay-as-you-go + Trial."
+                  : "Invalid combination. Choose Full-term, Full-term + Short-term, Full-term + Short-term + Trial, Pay-as-you-go, or Trial."
               }
               type={comboValid ? "success" : "warning"}
               showIcon
