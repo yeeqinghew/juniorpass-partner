@@ -70,7 +70,7 @@ const VALID_COMBOS = [
   ["full-term", "short-term"],
   ["full-term", "short-term", "trial"],
   ["pay-as-you-go"],
-  ["pay-as-you-go", "trial"],
+  ["trial"],
 ];
 
 const isValidCombo = (types) => {
